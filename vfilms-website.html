@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VFilms - Creative Production House</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: #FAFAF8;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(250, 250, 248, 0.98);
+            padding: 25px 50px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 15px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding: 100px 20px 50px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            padding: 150px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 120px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            letter-spacing: -2px;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #666;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* About Page */
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 600px;
+            background-color: #e8e8e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 18px;
+        }
+
+        .about-content h1 {
+            font-size: 72px;
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .about-content p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 25px;
+            font-weight: 300;
+        }
+
+        /* Services Page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-box {
+            text-align: left;
+        }
+
+        .service-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-color: #e8e8e5;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .service-box h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: #1a1a1a;
+        }
+
+        .service-box p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Portfolio Page */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .portfolio-item {
+            background-color: #e8e8e5;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 700px;
+            margin: 80px auto;
+        }
+
+        .form-group {
+            margin-bottom: 40px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 0;
+            border: none;
+            border-bottom: 1px solid #d0d0d0;
+            background: transparent;
+            font-size: 17px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #1a1a1a;
+            font-weight: 300;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-bottom-color: #1a1a1a;
+        }
+
+        .form-group textarea {
+            resize: none;
+            height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #333;
+        }
+
+        .submit-btn:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Page Title */
+        h1 {
+            font-size: 72px;
+            font-weight: 300;
+            text-align: center;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+            color: #1a1a1a;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #FAFAF8;
+            padding: 40px 50px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 25px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 25px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 42px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                height: 400px;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .contact-form {
+                margin: 50px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">VFilms</div>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('about')">About</a></li>
+            <li><a href="#" onclick="showPage('services')">Services</a></li>
+            <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+            <li><a href="#" onclick="showPage('team')">Team</a></li>
+            <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>VFilms</h1>
+            <p>Since 2009, we've been telling stories - stories of people, their journeys, and the places that shape them. Some begin in polished boardrooms, others in humble village squares. But every story starts the same way - by listening.</p>
+        </div>
+    </div>
+
+    <!-- ABOUT PAGE -->
+    <div id="about" class="page">
+        <div class="container">
+            <div class="about-section">
+                <div class="about-image">About Image</div>
+                <div class="about-content">
+                    <h1>About Us</h1>
+                    <p>Since 2009, we've been telling stories - stories of people, their journeys, and the places that shape them. Some begin in polished boardrooms, others in humble village squares. But every story starts the same way - by listening.</p>
+                    <p>We are a creative production house that believes in the power of authentic storytelling. Our work spans film production, branding, and art curation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES PAGE -->
+    <div id="services" class="page">
+        <div class="container">
+            <h1>Services</h1>
+            <div class="services-grid">
+                <div class="service-box">
+                    <div class="service-image">Film Production</div>
+                    <h2>Film Production</h2>
+                    <p>From concept to final cut, we bring stories to life through the lens.</p>
+                </div>
+                <div class="service-box">
+                    <div class="service-image">Branding</div>
+                    <h2>Branding</h2>
+                    <p>Creating visual identities that resonate and endure.</p>
+                </div>
+                <div class="service-box">
+                    <div class="service-image">Art Curation</div>
+                    <h2>Art Curation</h2>
+                    <p>Curating experiences that inspire and engage.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PORTFOLIO PAGE -->
+    <div id="portfolio" class="page">
+        <div class="container">
+            <h1>Portfolio</h1>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">Project 1</div>
+                <div class="portfolio-item">Project 2</div>
+                <div class="portfolio-item">Project 3</div>
+                <div class="portfolio-item">Project 4</div>
+                <div class="portfolio-item">Project 5</div>
+                <div class="portfolio-item">Project 6</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEAM PAGE -->
+    <div id="team" class="page">
+        <div class="container">
+            <h1>The Team</h1>
+            <div class="about-section">
+                <div class="about-image">Team Image</div>
+                <div class="about-content">
+                    <p>Our team is a collective of storytellers, artists, and strategists who believe in the transformative power of visual narratives.</p>
+                    <p>With diverse backgrounds spanning film, design, and cultural curation, we bring unique perspectives to every project we undertake.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Name" required>
+                    <div class="error" id="nameError"></div>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                    <div class="error" id="emailError"></div>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Phone" required>
+                    <div class="error" id="phoneError"></div>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" placeholder="Message" required></textarea>
+                    <div class="error" id="messageError"></div>
+                </div>
+                <button type="submit" class="submit-btn">Submit</button>
+                <div id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2024 VFilms. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Function to show different pages
+        function showPage(pageId) {
+            // Hide all pages
+            var pages = document.querySelectorAll('.page');
+            pages.forEach(function(page) {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Clear previous errors
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('phoneError').textContent = '';
+            document.getElementById('messageError').textContent = '';
+            document.getElementById('formMessage').innerHTML = '';
+            
+            // Get form values
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+            var message = document.getElementById('message').value.trim();
+            
+            var hasError = false;
+            
+            // Validate Name
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Name is required';
+                hasError = true;
+            }
+            
+            // Validate Email
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email is required';
+                hasError = true;
+            } else if (!email.includes('@') || !email.includes('.')) {
+                document.getElementById('emailError').textContent = 'Please enter a valid email';
+                hasError = true;
+            }
+            
+            // Validate Phone
+            if (phone === '') {
+                document.getElementById('phoneError').textContent = 'Phone is required';
+                hasError = true;
+            }
+            
+            // Validate Message
+            if (message === '') {
+                document.getElementById('messageError').textContent = 'Message is required';
+                hasError = true;
+            }
+            
+            // If there are errors, stop here
+            if (hasError) {
+                return;
+            }
+            
+            // Prepare data to send
+            var formData = {
+                name: name,
+                email: email,
+                phone: phone,
+                message: message
+            };
+            
+            // Send data to API
+            fetch('https://vernanbackend.ezlab.in/api/contact-us/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(function(response) {
+                if (response.ok) {
+                    // Success
+                    document.getElementById('formMessage').innerHTML = '<div class="success-message">Form Submitted</div>';
+                    document.getElementById('contactForm').reset();
+                } else {
+                    // Error
+                    document.getElementById('formMessage').innerHTML = '<div class="error-message">Something went wrong. Please try again.</div>';
+                }
+            })
+            .catch(function(error) {
+                // Network error
+                document.getElementById('formMessage').innerHTML = '<div class="error-message">Something went wrong. Please try again.</div>';
+            });
+        });
+    </script>
+
+</body>
+</html>
